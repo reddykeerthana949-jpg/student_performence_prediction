@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+# Secrets & local state - never commit
+.env
+*.env.local
+*.db
+*.sqlite3
+# Dataset (download it with `python -m ml.data_loader`; see data/README.md)
+data/*.csv
+data/*.zip
+# Trained model binary is rebuilt by `python -m ml.train` (keep metrics.json + plots for the README if you like)
+backend/artifacts/model.joblib
+# Node
+node_modules/
+frontend/dist/
+.vercel/
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

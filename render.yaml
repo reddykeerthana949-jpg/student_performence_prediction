@@ -1,0 +1,27 @@
+# Render Blueprint. In Render: New + > Blueprint > pick this repo (set Root Directory to the repo root).
+services:
+  - type: web
+    name: edupredict-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    # Installs deps, then downloads the UCI data and trains the model so artifacts exist at runtime.
+    buildCommand: pip install -r requirements.txt && python -m ml.train --download
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: ENVIRONMENT
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false            # enter your Vercel URL, e.g. https://edupredict.vercel.app
+      - key: DATABASE_URL
+        fromDatabase:
+          name: edupredict-db
+          property: connectionString
+databases:
+  - name: edupredict-db
+    plan: free
