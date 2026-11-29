@@ -6,7 +6,7 @@ pydantic-settings==2.7.1
 
 # Database
 SQLAlchemy==2.0.36
-psycopg2-binary==2.9.10   # only used if DATABASE_URL points at PostgreSQL
+
 
 # Auth
 bcrypt==4.2.1
